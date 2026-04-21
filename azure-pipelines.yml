@@ -1,3 +1,8 @@
+# Python package
+# Create and test a Python package on multiple Python versions.
+# Add steps that analyze code, save the dist with the build record, publish to a PyPI-compatible index, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/python
+
 trigger:
 - master
 
@@ -6,40 +11,27 @@ pool:
 
 strategy:
   matrix:
+    Python38:
+      python.version: '3.8'
+    Python39:
+      python.version: '3.9'
+    Python310:
+      python.version: '3.10'
     Python311:
       python.version: '3.11'
 
 steps:
-
-# 🔹 Setup Python
 - task: UsePythonVersion@0
   inputs:
     versionSpec: '$(python.version)'
   displayName: 'Use Python $(python.version)'
 
-# 🔹 Install dependencies
 - script: |
     python -m pip install --upgrade pip
     pip install -r requirements.txt
   displayName: 'Install dependencies'
 
-# 🔹 Run tests (CI)
 - script: |
     pip install pytest pytest-azurepipelines
     pytest
-  displayName: 'Run tests'
-
-# 🔹 Create build artifact
-- task: PublishBuildArtifacts@1
-  inputs:
-    pathToPublish: '$(System.DefaultWorkingDirectory)'
-    artifactName: 'drop'
-  displayName: 'Publish Artifact'
-
-# 🔹 Deploy to Azure (CD)
-- task: AzureWebApp@1
-  inputs:
-    azureSubscription: 'YOUR-AZURE-SERVICE-CONNECTION'
-    appName: 'YOUR-APP-SERVICE-NAME'
-    package: '$(System.DefaultWorkingDirectory)'
-  displayName: 'Deploy to Azure Web App'
+  displayName: 'pytest'
