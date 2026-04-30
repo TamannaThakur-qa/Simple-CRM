@@ -39,8 +39,8 @@ driver.find_element(By.XPATH, "//div[contains(text(),'Continue anyway')]").click
 
 # ValidateLoginElement = driver.find_element(By.CSS_SELECTOR, "div[class='xrm-attribute-value'] h2")
 # if ValidateLoginElement.text == "Welcome Ashish Prop,":
-#    print("Login test passed.")
+#    print("pom test passed.")
 # else:
-#    print("Login test failed.")
+#    print("pom test failed.")
 
 # driver .quit()
